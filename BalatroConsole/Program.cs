@@ -6,7 +6,7 @@ using BalatroConsole.Models;
 // This gets replaced by the real (MVVM) console UI later.
 Console.OutputEncoding = Encoding.UTF8;
 
-Deck deck = new();
+Deck deck = new(bonusCardCount: 5, glassCardCount: 5);   // bonus cards are marked with + (5♣+), glass cards with * (5♣*)
 Console.WriteLine($"New deck: {deck.Cards.Count} cards");
 
 deck.Shuffle();
