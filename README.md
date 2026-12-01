@@ -3,6 +3,9 @@
 Een Balatro-achtige kaartgame in C# (console, xUnit-tests). Je krijgt 8 kaarten, speelt er 1 tot 5
 en krijgt punten volgens de pokercombinatie die je speelt.
 
+Je wint de ronde als je **300 punten** haalt met **4 hands**. Daarnaast mag je **3 keer** kaarten
+afleggen (discard) om nieuwe te trekken. Afgelegde kaarten scoren niet.
+
 ## Draaien
 
 .NET 10 SDK nodig. Open `BalatroConsole.slnx` in Visual Studio, of:
@@ -12,7 +15,17 @@ dotnet run --project BalatroConsole
 dotnet test
 ```
 
-(De console-UI is nog een korte test in `Program.cs`. De echte UI komt in fase 2C.)
+Besturing:
+
+| Invoer | Wat het doet |
+|---|---|
+| kaartnummers, bijv. `1,3,4` | kaarten selecteren of deselecteren (geselecteerd = `[ ]`) |
+| `p` | geselecteerde kaarten spelen |
+| `d` | geselecteerde kaarten afleggen |
+| `q` | stoppen |
+
+De console-UI is opgebouwd met MVVM: `UI/ViewModel.cs` toont het spel en verwerkt de invoer, de
+spelregels staan in `Logic` en `Models`.
 
 ## Scoreregels
 
@@ -44,6 +57,6 @@ Should-haves gedaan: Two pair, Four of a kind, Straight, Flush (en ook Full Hous
 Gepland (staan op het Trello-bord): Wildcard, MultCard, ChanceCard, Steelcard, stickers via het
 Decorator-patroon en een Windows Forms-interface.
 
-Must-haves gedaan: BonusCard, GlassCard (via `ICard` en de klasse `Score`). Nog te doen: de MVVM-console-UI.
+Must-haves gedaan: BonusCard, GlassCard (via `ICard` en de klasse `Score`) en de MVVM-console-UI.
 
 De flowcharts staan in [docs](docs).

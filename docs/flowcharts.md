@@ -5,16 +5,17 @@ GitHub tekent deze diagrammen automatisch (Mermaid).
 ## 1. Hand validity check (een hand spelen)
 
 Wat er gebeurt vanaf het selecteren van kaarten tot de score. Dit is hoe de code nu werkt
-(`Hand.Select`, `Round.PlayHand`, `HandEvaluator.Evaluate`).
+(`ViewModel.SelectCard`, `ViewModel.PlayHand`, `Round.PlayHand`, `HandEvaluator.Evaluate`).
+Afleggen (`d`) doet dezelfde controles, maar kost een discard in plaats van een hand en scoort niet.
 
 ```mermaid
 flowchart TD
-    A([Speler selecteert een kaart]) --> B{Bestaat de kaart<br/>in de hand?}
-    B -- nee --> B1[Selectie genegeerd:<br/>Select geeft false]
+    A([Speler typt een kaartnummer]) --> B{Bestaat de kaart<br/>in de hand?}
+    B -- nee --> B1[Melding:<br/>die kaart bestaat niet]
     B -- ja --> C{Al geselecteerd?}
-    C -- ja --> C1[Genegeerd:<br/>Select geeft false]
+    C -- ja --> C1[Kaart wordt gedeselecteerd]
     C -- nee --> D{Al 5 kaarten<br/>geselecteerd?}
-    D -- ja --> D1[Geweigerd:<br/>maximaal 5 kaarten]
+    D -- ja --> D1[Melding:<br/>maximaal 5 kaarten]
     D -- nee --> E[Kaart wordt geselecteerd]
 
     E --> F([Speler kiest: hand spelen])
@@ -23,15 +24,19 @@ flowchart TD
     D1 --> F
 
     F --> G{Minstens 1 kaart<br/>geselecteerd?}
-    G -- nee --> G1[/InvalidOperationException:<br/>selecteer minstens een kaart/]
+    G -- nee --> G1[/Melding:<br/>selecteer minstens een kaart/]
     G -- ja --> H[Geselecteerde kaarten uit de hand halen]
     H --> I[HandEvaluator zoekt de sterkste combinatie]
-    I --> J[Score berekenen en bij de ronde optellen]
+    I --> J[Score bij de ronde optellen,<br/>1 hand minder]
     J --> K{Staan er nog kaarten<br/>in het deck?}
     K -- ja --> L[Hand aanvullen tot 8 kaarten]
     K -- nee --> M[Hand blijft kleiner]
-    L --> N([Klaar: ScoreResult naar de UI])
-    M --> N
+    L --> O{Doelscore gehaald?}
+    M --> O
+    O -- ja --> P([Gewonnen])
+    O -- nee --> Q{Geen hands of<br/>kaarten meer?}
+    Q -- ja --> R([Verloren])
+    Q -- nee --> N([Volgende zet])
 ```
 
 ## 2. Scoring met speciale kaarten
