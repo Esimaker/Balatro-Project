@@ -13,7 +13,7 @@ public class GameFlowTests
         // Play 5 cards at a time until the hand is empty. Every card must be played once, none lost.
         Deck deck = new(new Random(2026));
         deck.Shuffle();
-        Round round = new(deck);
+        Round round = new(deck, targetScore: int.MaxValue, hands: 100);   // no limits: play the whole deck
         HashSet<ICard> played = new();
         int sumOfResults = 0;
 
@@ -46,7 +46,7 @@ public class GameFlowTests
         {
             Deck deck = new(new Random(seed));
             deck.Shuffle();
-            Round round = new(deck);
+            Round round = new(deck, targetScore: int.MaxValue);
             for (int play = 0; play < 4; play++)
             {
                 for (int i = 0; i < 5; i++) round.Hand.Select(i);

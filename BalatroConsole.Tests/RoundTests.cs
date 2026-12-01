@@ -11,7 +11,8 @@ public class RoundTests
     {
         deck = new Deck(new Random(7));
         deck.Shuffle();
-        return new Round(deck);
+        // These tests play many hands, so the target and hand limit are set out of reach.
+        return new Round(deck, targetScore: int.MaxValue, hands: 100);
     }
 
     private static void SelectFirstCards(Round round, int count)
