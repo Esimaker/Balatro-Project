@@ -1,5 +1,6 @@
 namespace BalatroConsole.Logic.Combinations;
 
+// Exactly three cards of the same rank, e.g. 9 9 9. The shared logic is in OfAKindCombination.
 public class ThreeOfAKind : OfAKindCombination
 {
     public override HandType Type => HandType.ThreeOfAKind;

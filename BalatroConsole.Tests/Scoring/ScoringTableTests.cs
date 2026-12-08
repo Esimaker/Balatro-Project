@@ -1,10 +1,9 @@
-using BalatroConsole.Logic;
 using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Logic.Scoring;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Scoring;
 
-// One row per hand: which combination it must be, and the exact points and total.
-// The arithmetic is written out so a failing row can be checked by hand.
+// One row per hand: the expected combination, points and total, with the sum written out.
 public class ScoringTableTests
 {
     private readonly HandEvaluator _evaluator = new(HandCombinations.CreateAll());

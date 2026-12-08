@@ -25,7 +25,8 @@ Besturing:
 | `q` | stoppen |
 
 De console-UI is opgebouwd met MVVM: `UI/ViewModel.cs` toont het spel en verwerkt de invoer, de
-spelregels staan in `Logic` en `Models`.
+spelregels staan in `Models` (met de kaarten in `Models/Cards`) en `Logic` (met `Combinations` en
+`Scoring`). De tests staan in dezelfde soort mappen.
 
 ## Scoreregels
 

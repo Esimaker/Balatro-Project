@@ -1,6 +1,7 @@
+using BalatroConsole.Models.Cards;
 using BalatroConsole.Models;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Game;
 
 public class HandTests
 {
@@ -142,5 +143,61 @@ public class HandTests
 
         Assert.Empty(removed);
         Assert.Equal(8, hand.Count);
+    }
+
+    [Fact]
+    public void Hand_IsSelected_ReflectsSelectAndDeselect()
+    {
+        Hand hand = new();
+        hand.AddCards(TestHands.Parse("2H 3S 4C"));
+
+        Assert.False(hand.IsSelected(1));
+        hand.Select(1);
+        Assert.True(hand.IsSelected(1));
+        hand.Deselect(1);
+        Assert.False(hand.IsSelected(1));
+        Assert.False(hand.IsSelected(-1));
+        Assert.False(hand.IsSelected(99));
+    }
+
+    [Fact]
+    public void Hand_KeepsTheOrderOfSelection_AndRemoveSelectedReturnsThemInThatOrder()
+    {
+        Hand hand = new();
+        hand.AddCards(TestHands.Parse("2H 3S 4C 5D 6H"));
+        hand.Select(3);
+        hand.Select(0);
+        hand.Select(2);
+
+        List<ICard> removed = hand.RemoveSelected();
+
+        Assert.Equal(new[] { "5♦", "2♥", "4♣" }, removed.Select(c => c.ToString()));
+        Assert.Equal(new[] { "3♠", "6♥" }, hand.Cards.Select(c => c.ToString()));
+    }
+
+    [Fact]
+    public void Hand_AfterRemoveSelected_IndexesPointToTheRemainingCards()
+    {
+        Hand hand = new();
+        hand.AddCards(TestHands.Parse("2H 3S 4C"));
+        hand.Select(0);
+        hand.RemoveSelected();
+
+        Assert.True(hand.Select(1));       // the 4 of clubs is now at index 1
+        Assert.False(hand.Select(2));      // there is no index 2 anymore
+        Assert.Equal("4♣", hand.SelectedCards[0].ToString());
+    }
+
+    [Fact]
+    public void Hand_DeselectingOneCard_FreesASlotWhenFiveAreSelected()
+    {
+        Hand hand = new();
+        hand.AddCards(TestHands.Parse("2H 3S 4C 5D 6H 7S"));
+        for (int i = 0; i < 5; i++) hand.Select(i);
+
+        Assert.False(hand.Select(5));      // the sixth is refused
+        hand.Deselect(0);
+        Assert.True(hand.Select(5));       // a slot is free again
+        Assert.Equal(5, hand.SelectedCards.Count);
     }
 }

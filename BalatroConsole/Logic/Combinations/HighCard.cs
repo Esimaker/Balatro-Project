@@ -1,7 +1,8 @@
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
 namespace BalatroConsole.Logic.Combinations;
 
+// The fallback when nothing better matches: only the highest card scores.
 public class HighCard : IHandCombination
 {
     public HandType Type => HandType.HighCard;
@@ -9,10 +10,8 @@ public class HighCard : IHandCombination
     public int BasePoints => 5;
     public int BaseMultiplier => 1;
 
-    // Any play with at least one card counts as a high card. It is the fallback.
     public bool Matches(IReadOnlyList<ICard> cards) => cards.Count > 0;
 
-    // Only the single highest card scores. On a tie the first one played is used.
     public IReadOnlyList<ICard> GetScoringCards(IReadOnlyList<ICard> cards)
     {
         if (cards.Count == 0)

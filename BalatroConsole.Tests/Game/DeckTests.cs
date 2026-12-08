@@ -1,6 +1,7 @@
+using BalatroConsole.Models.Cards;
 using BalatroConsole.Models;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Game;
 
 public class DeckTests
 {
@@ -97,5 +98,65 @@ public class DeckTests
 
         Assert.NotEqual(before, deck.Cards);
         Assert.Equal(before.ToHashSet(), deck.Cards.ToHashSet());
+    }
+
+    [Fact]
+    public void Deck_WithTheSameSeed_ShufflesInTheSameOrder()
+    {
+        Deck first = new(new Random(77));
+        Deck second = new(new Random(77));
+
+        first.Shuffle();
+        second.Shuffle();
+
+        Assert.Equal(first.Cards.Select(c => c.ToString()), second.Cards.Select(c => c.ToString()));
+    }
+
+    [Fact]
+    public void Deck_WithDifferentSeeds_ShufflesDifferently()
+    {
+        Deck first = new(new Random(1));
+        Deck second = new(new Random(2));
+
+        first.Shuffle();
+        second.Shuffle();
+
+        Assert.NotEqual(first.Cards.Select(c => c.ToString()), second.Cards.Select(c => c.ToString()));
+    }
+
+    [Fact]
+    public void Deck_AfterShuffleAndDraws_StillHas52DifferentCards()
+    {
+        Deck deck = new(new Random(8));
+        deck.Shuffle();
+        List<ICard> drawn = deck.Draw(10);
+        deck.Shuffle();
+
+        List<ICard> all = drawn.Concat(deck.Cards).ToList();
+
+        Assert.Equal(52, all.Select(c => (c.Rank, c.Suit)).Distinct().Count());
+        Assert.Equal(10, deck.DrawnCards.Count);
+    }
+
+    [Fact]
+    public void Deck_HasThirteenCardsOfEverySuit_AndFourOfEveryRank()
+    {
+        Deck deck = new();
+
+        foreach (Suit suit in Enum.GetValues<Suit>())
+            Assert.Equal(13, deck.Cards.Count(c => c.Suit == suit));
+        foreach (Rank rank in Enum.GetValues<Rank>())
+            Assert.Equal(4, deck.Cards.Count(c => c.Rank == rank));
+    }
+
+    [Fact]
+    public void Deck_DrawZero_ReturnsNothingAndChangesNothing()
+    {
+        Deck deck = new();
+
+        List<ICard> drawn = deck.Draw(0);
+
+        Assert.Empty(drawn);
+        Assert.Equal(52, deck.Cards.Count);
     }
 }

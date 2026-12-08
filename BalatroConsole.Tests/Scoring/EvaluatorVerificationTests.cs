@@ -1,11 +1,11 @@
-using BalatroConsole.Logic;
 using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Scoring;
 
-// Heavier checks of the whole evaluator. Instead of a few hand-picked hands, they run it on
-// every possible poker hand and on thousands of random hands.
+// Runs the evaluator on every possible poker hand and on thousands of random hands.
 public class EvaluatorVerificationTests
 {
     private readonly HandEvaluator _evaluator = new(HandCombinations.CreateAll());
@@ -15,8 +15,7 @@ public class EvaluatorVerificationTests
     [Trait("Category", "Slow")]   // about 20 seconds: skip it with  dotnet test --filter "Category!=Slow"
     public void AllFiveCardHands_MatchTheKnownPokerCounts()
     {
-        // There are 2,598,960 different 5-card hands. How many of each kind exist is known maths,
-        // so if the evaluator is wrong for even one family of hands, a count here will be off.
+        // All 2,598,960 five-card hands. The number of each kind is known, so any mistake shows up here.
         List<ICard> deck = new Deck().Cards.ToList();
         int typeCount = Enum.GetValues<HandType>().Length;
         long[] totals = new long[typeCount];

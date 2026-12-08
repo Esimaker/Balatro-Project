@@ -1,11 +1,10 @@
 using BalatroConsole.Logic.Combinations;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Logic;
+namespace BalatroConsole.Logic.Scoring;
 
-// Works out the Score of a combination. It starts from the base score of the combination and lets
-// every scoring card change it, in the order they were played. It only uses ICard.Apply, so it
-// never needs to know about BonusCard, GlassCard or any card that gets added later.
+// Starts from the combination's base score and lets every scoring card change it via ICard.Apply.
 public class ScoreCalculator
 {
     public Score Calculate(IHandCombination combination, IReadOnlyList<ICard> scoringCards)

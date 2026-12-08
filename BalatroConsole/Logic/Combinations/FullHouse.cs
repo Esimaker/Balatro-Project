@@ -1,9 +1,8 @@
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
 namespace BalatroConsole.Logic.Combinations;
 
-// Exactly three cards of one rank plus exactly two cards of another rank, e.g. K K K 4 4.
-// It implements the interface itself: it needs two different groups, not one like OfAKindCombination.
+// Three cards of one rank plus two of another, e.g. K K K 4 4.
 public class FullHouse : IHandCombination
 {
     public HandType Type => HandType.FullHouse;
@@ -14,7 +13,6 @@ public class FullHouse : IHandCombination
     public bool Matches(IReadOnlyList<ICard> cards) =>
         FindGroup(cards, 3) != null && FindGroup(cards, 2) != null;
 
-    // All five cards: the three of a kind and the pair. Empty if it is not a full house.
     public IReadOnlyList<ICard> GetScoringCards(IReadOnlyList<ICard> cards)
     {
         IGrouping<Rank, ICard>? three = FindGroup(cards, 3);

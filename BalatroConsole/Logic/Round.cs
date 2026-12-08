@@ -1,5 +1,7 @@
 using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
 namespace BalatroConsole.Logic;
 
@@ -46,8 +48,7 @@ public class Round
         FillHand();
     }
 
-    // Removes the selected cards from the hand, scores them, then refills the hand.
-    // Returns the result of this play so the UI can show what happened.
+    // Scores the selected cards, then refills the hand.
     public ScoreResult PlayHand()
     {
         CheckCanUseSelection();
@@ -60,7 +61,7 @@ public class Round
         return result;
     }
 
-    // Swaps the selected cards for new ones. They go to the discard pile and don't score.
+    // Swaps the selected cards for new ones without scoring them.
     public void Discard()
     {
         CheckCanUseSelection();
@@ -80,9 +81,7 @@ public class Round
             throw new InvalidOperationException("Select at least one card first.");
     }
 
-    // The round is in charge of never letting the hand go over 8 cards.
-    // Near the end the deck may have fewer cards than the hand is missing, so only ask for what is left
-    // (Deck.Draw throws if you ask for more).
+    // Fills the hand up to 8 cards, or fewer if the deck is almost empty.
     private void FillHand()
     {
         int missing = HandSize - Hand.Count;

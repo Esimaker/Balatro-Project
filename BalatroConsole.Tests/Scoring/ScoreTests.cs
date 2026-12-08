@@ -1,6 +1,8 @@
+using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Scoring;
 
 public class ScoreTests
 {
@@ -37,5 +39,15 @@ public class ScoreTests
     {
         Assert.Equal(new Score(5, 1), new Score(5, 1));
         Assert.NotEqual(new Score(5, 1), new Score(5, 2));
+    }
+
+    [Fact]
+    public void ScoreResult_Total_IsPointsTimesMultiplier()
+    {
+        ScoreResult result = new(new Pair(), TestHands.Parse("KS KD"), 30, 2);
+
+        Assert.Equal(60, result.Total);
+        Assert.Equal("Pair", result.Combination.Name);
+        Assert.Equal(2, result.ScoringCards.Count);
     }
 }

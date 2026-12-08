@@ -1,6 +1,6 @@
 namespace BalatroConsole.Logic.Combinations;
 
-// All the shared logic lives in OfAKindCombination, so this class only needs its own values.
+// Exactly four cards of the same rank, e.g. 3 3 3 3. The shared logic is in OfAKindCombination.
 public class FourOfAKind : OfAKindCombination
 {
     public override HandType Type => HandType.FourOfAKind;

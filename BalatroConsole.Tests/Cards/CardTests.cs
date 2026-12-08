@@ -1,6 +1,6 @@
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Cards;
 
 public class CardTests
 {

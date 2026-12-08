@@ -1,8 +1,9 @@
-using BalatroConsole.Logic;
 using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Scoring;
 
 public class ScoreCalculatorTests
 {
@@ -84,8 +85,7 @@ public class ScoreCalculatorTests
     [Fact]
     public void ACardTheCalculatorDoesNotKnow_StillWorks()
     {
-        // The calculator (and the evaluator) only use ICard.Apply, so a brand new card type
-        // needs no change to them.
+        // A brand new card type works without changing the calculator or the evaluator.
         Score score = _calculator.Calculate(new FixedCombination(10, 2), new List<ICard> { new MadeUpCard() });
 
         Assert.Equal(new Score(13, 3), score);

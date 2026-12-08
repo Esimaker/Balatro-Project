@@ -1,3 +1,5 @@
+using BalatroConsole.Models.Cards;
+
 namespace BalatroConsole.Models;
 
 // Keeps track of which cards can still be drawn and which have already been drawn.
@@ -10,9 +12,8 @@ public class Deck
     public IReadOnlyList<ICard> Cards => _cards;
     public IReadOnlyList<ICard> DrawnCards => _drawnCards;
 
-    // Pass in a Random with a fixed seed in tests to get the same shuffle every time.
-    // bonusCardCount and glassCardCount swap that many normal cards for a BonusCard / GlassCard of the
-    // same rank and suit, so the deck still has 52 unique cards. The defaults (0) give a plain deck.
+    // A seeded Random gives the same shuffle every time (used in tests).
+    // bonusCardCount and glassCardCount turn that many normal cards into special ones.
     public Deck(Random? random = null, int bonusCardCount = 0, int glassCardCount = 0)
     {
         if (bonusCardCount < 0 || bonusCardCount > 52)
@@ -34,9 +35,7 @@ public class Deck
         MakeSpecialCards(bonusCardCount, glassCardCount);
     }
 
-    // Picks different positions at random: the first 'bonusCount' become bonus cards and the next
-    // 'glassCount' become glass cards, so no card is both. With 0 and 0 the Random is not used at all,
-    // so plain decks shuffle exactly as before (and bonus-only decks keep the same picks as before).
+    // Picks different random positions, so no card is both a bonus and a glass card.
     private void MakeSpecialCards(int bonusCount, int glassCount)
     {
         List<int> positions = Enumerable.Range(0, _cards.Count).ToList();
@@ -63,8 +62,7 @@ public class Deck
         }
     }
 
-    // Draws 'count' cards from the top of the deck and takes them out of it.
-    // Asking for more cards than are left is a mistake by the caller, so it throws a clear exception.
+    // Takes 'count' cards from the top. Throws if there aren't enough cards left.
     public List<ICard> Draw(int count)
     {
         if (count < 0)

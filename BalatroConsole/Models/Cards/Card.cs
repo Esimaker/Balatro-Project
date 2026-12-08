@@ -1,5 +1,6 @@
-namespace BalatroConsole.Models;
+namespace BalatroConsole.Models.Cards;
 
+// A normal playing card. Rank and suit can't change after it is made.
 public class Card : ICard
 {
     public Rank Rank { get; }
@@ -13,14 +14,12 @@ public class Card : ICard
 
     public virtual int Points => PointsOf(Rank);
 
-    // A normal card adds its points and leaves the multiplier alone.
-    // BonusCard does not need to override this: it overrides Points, and this method uses it.
+    // A normal card only adds its points.
     public virtual Score Apply(Score current) => current.AddPoints(Points);
 
     public override string ToString() => SymbolOf(Rank, Suit);
 
-    // Shared with other ICard classes that are not children of Card (like GlassCard),
-    // so the point values and symbols are written down in one place only.
+    // Also used by GlassCard, so points and symbols are defined in one place.
     internal static int PointsOf(Rank rank) => rank switch
     {
         Rank.Jack or Rank.Queen or Rank.King => 10,

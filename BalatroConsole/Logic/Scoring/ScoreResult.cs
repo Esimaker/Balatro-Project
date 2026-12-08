@@ -1,14 +1,13 @@
 using BalatroConsole.Logic.Combinations;
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Logic;
+namespace BalatroConsole.Logic.Scoring;
 
 // The outcome of scoring one played hand.
 public class ScoreResult
 {
     public IHandCombination Combination { get; }
 
-    // The cards that were part of the combination (the only ones that scored).
     public IReadOnlyList<ICard> ScoringCards { get; }
 
     public int Points { get; }

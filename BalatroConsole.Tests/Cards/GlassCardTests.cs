@@ -1,8 +1,10 @@
 using BalatroConsole.Logic;
 using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Cards;
 
 public class GlassCardTests
 {
@@ -16,7 +18,7 @@ public class GlassCardTests
         GlassCard glass = new(Rank.Queen, Suit.Spades);
 
         Assert.IsAssignableFrom<ICard>(glass);
-        Assert.False(glass is Card);
+        Assert.False(typeof(Card).IsAssignableFrom(typeof(GlassCard)));
         Assert.Equal(Rank.Queen, glass.Rank);
         Assert.Equal(Suit.Spades, glass.Suit);
     }
@@ -108,8 +110,7 @@ public class GlassCardTests
     [Fact]
     public void TheOrderOfBonusAndGlass_DoesNotChangeTheScore()
     {
-        // Points only add up and the multiplier only multiplies, so the order does not matter yet.
-        // (It would once a card adds to the multiplier instead of multiplying it.)
+        // Points only add up and the multiplier only multiplies, so the order doesn't matter.
         ICard bonus = new BonusCard(Rank.Five, Suit.Hearts);
         ICard glass = new GlassCard(Rank.Five, Suit.Spades);
 
@@ -133,8 +134,7 @@ public class GlassCardTests
     [Fact]
     public void TurningScoringCardsIntoGlassCards_MultipliesTheMultiplierBy2_ForEachOne()
     {
-        // The strongest check: for thousands of random hands, a glass version of the same hand
-        // must keep the combination and the points, and double the multiplier once per scoring card.
+        // Thousands of random hands: the glass version must double the multiplier once per scoring card.
         Random random = new(808);
 
         for (int i = 0; i < 5_000; i++)
@@ -221,7 +221,7 @@ public class GlassCardTests
 
         Assert.Equal(30, deck.Cards.OfType<BonusCard>().Count());
         Assert.Equal(22, deck.Cards.OfType<GlassCard>().Count());
-        Assert.Empty(deck.Cards.Where(c => c is not BonusCard and not GlassCard));
+        Assert.DoesNotContain(deck.Cards, c => c is not BonusCard and not GlassCard);
     }
 
     [Fact]

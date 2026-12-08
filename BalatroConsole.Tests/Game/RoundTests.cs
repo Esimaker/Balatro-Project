@@ -1,10 +1,11 @@
 using BalatroConsole.Logic;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Game;
 
-// These tests check counts and consistency, not specific poker hands,
-// so they don't break when more combinations are added later.
+// Checks counts and consistency, not specific poker hands.
 public class RoundTests
 {
     private static Round CreateRound(out Deck deck)

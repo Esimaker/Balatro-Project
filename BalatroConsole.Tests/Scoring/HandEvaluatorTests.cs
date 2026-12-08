@@ -1,8 +1,8 @@
-using BalatroConsole.Logic;
 using BalatroConsole.Logic.Combinations;
-using BalatroConsole.Models;
+using BalatroConsole.Logic.Scoring;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Scoring;
 
 public class HandEvaluatorTests
 {
@@ -195,8 +195,7 @@ public class HandEvaluatorTests
     [Fact]
     public void Evaluate_PairAndThreeOfAKindInOneHand_ScoresThreeOfAKind()
     {
-        // Criteria for "strongest combination wins": a hand that matches BOTH Pair and Three of a kind.
-        // Only these three combinations are given, so the test keeps working once Full House exists.
+        // A hand that matches both Pair and Three of a kind: the strongest must win.
         HandEvaluator evaluator = new(new List<IHandCombination> { new HighCard(), new Pair(), new ThreeOfAKind() });
         List<ICard> cards = new()
         {

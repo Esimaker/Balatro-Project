@@ -1,6 +1,6 @@
-namespace BalatroConsole.Models;
+namespace BalatroConsole.Models.Cards;
 
-// The number value matches the card's rank, so sorting and straights stay simple later on.
+// The number matches the rank, which keeps sorting and straights simple.
 public enum Rank
 {
     Two = 2,
