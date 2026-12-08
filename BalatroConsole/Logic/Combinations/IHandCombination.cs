@@ -1,23 +1,19 @@
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
 namespace BalatroConsole.Logic.Combinations;
 
-// Every poker hand (high card, pair, ...) implements this.
-// The evaluator only talks to this interface, so adding a new combination
-// means adding one new class without changing the evaluator's logic.
+// Every poker hand (high card, pair, ...) implements this, so the evaluator works with all of them.
 public interface IHandCombination
 {
     HandType Type { get; }
     string Name { get; }
 
-    // Base points and multiplier this combination gives before the cards are added.
     int BasePoints { get; }
     int BaseMultiplier { get; }
 
     // True if the played cards contain this combination.
     bool Matches(IReadOnlyList<ICard> cards);
 
-    // Only the cards that are part of the combination. The other played cards
-    // do not score. Returns an empty list if the combination is not present.
+    // Only the cards that are part of the combination; empty if it is not there.
     IReadOnlyList<ICard> GetScoringCards(IReadOnlyList<ICard> cards);
 }

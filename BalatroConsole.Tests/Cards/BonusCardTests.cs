@@ -1,8 +1,10 @@
 using BalatroConsole.Logic;
 using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Cards;
 
 public class BonusCardTests
 {
@@ -123,8 +125,7 @@ public class BonusCardTests
     [Fact]
     public void TurningEveryCardIntoABonusCard_AddsExactlyTenPerScoringCard_AndKeepsTheCombination()
     {
-        // The strongest check: for thousands of random hands, a bonus version of the same hand
-        // must pick the same combination and score exactly 10 points more per scoring card.
+        // Thousands of random hands: the bonus version must score exactly 10 more per scoring card.
         Random random = new(404);
 
         for (int i = 0; i < 5_000; i++)

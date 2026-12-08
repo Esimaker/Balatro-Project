@@ -1,9 +1,7 @@
-namespace BalatroConsole.Models;
+namespace BalatroConsole.Models.Cards;
 
-// A card that doubles the multiplier when it scores.
-// It implements ICard directly instead of inheriting from Card: the evaluator only knows ICard,
-// so this proves a new kind of card does not need to be a child of Card.
-// (Breaking a glass card, like in the real game, is a could-have and not built yet.)
+// Doubles the multiplier when it scores. Shown with a "*", e.g. 5♣*.
+// It implements ICard directly instead of inheriting from Card.
 public class GlassCard : ICard
 {
     public const int MultiplierFactor = 2;

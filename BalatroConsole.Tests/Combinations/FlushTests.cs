@@ -1,7 +1,7 @@
 using BalatroConsole.Logic.Combinations;
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Combinations;
 
 public class FlushTests
 {

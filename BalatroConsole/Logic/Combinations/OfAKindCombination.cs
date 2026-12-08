@@ -1,9 +1,8 @@
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
 namespace BalatroConsole.Logic.Combinations;
 
-// Shared code for combinations of "N cards with the same rank" (pair, three of a kind, ...).
-// A child class only has to say how many cards it needs and what it is worth.
+// Shared code for "N cards of the same rank". A child class only sets N and its score.
 public abstract class OfAKindCombination : IHandCombination
 {
     public abstract HandType Type { get; }
@@ -11,7 +10,6 @@ public abstract class OfAKindCombination : IHandCombination
     public abstract int BasePoints { get; }
     public abstract int BaseMultiplier { get; }
 
-    // How many cards of the same rank are needed (2 for a pair, 3 for three of a kind).
     protected abstract int RequiredCount { get; }
 
     public bool Matches(IReadOnlyList<ICard> cards) => FindBestGroup(cards) != null;
@@ -25,8 +23,7 @@ public abstract class OfAKindCombination : IHandCombination
         return group.ToList();
     }
 
-    // Exactly RequiredCount cards of one rank: 7-7-7 is NOT a pair, it is three of a kind.
-    // If several ranks qualify (e.g. K K 3 3), the highest rank wins so the result is predictable.
+    // Exactly RequiredCount cards (7 7 7 is not a Pair). If several ranks match, the highest wins.
     private IGrouping<Rank, ICard>? FindBestGroup(IReadOnlyList<ICard> cards) =>
         cards.GroupBy(card => card.Rank)
              .Where(group => group.Count() == RequiredCount)

@@ -1,5 +1,6 @@
 namespace BalatroConsole.Logic.Combinations;
 
+// Exactly two cards of the same rank, e.g. K K. The shared logic is in OfAKindCombination.
 public class Pair : OfAKindCombination
 {
     public override HandType Type => HandType.Pair;

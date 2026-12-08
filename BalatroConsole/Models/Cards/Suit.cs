@@ -1,4 +1,4 @@
-namespace BalatroConsole.Models;
+namespace BalatroConsole.Models.Cards;
 
 public enum Suit
 {

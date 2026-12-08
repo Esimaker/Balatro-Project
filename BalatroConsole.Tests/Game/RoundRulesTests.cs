@@ -1,7 +1,8 @@
 using BalatroConsole.Logic;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Game;
 
 // The rules of a round: a target score, a limited number of hands and discards, winning and losing.
 public class RoundRulesTests

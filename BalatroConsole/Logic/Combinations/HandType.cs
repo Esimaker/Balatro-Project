@@ -1,7 +1,6 @@
 namespace BalatroConsole.Logic.Combinations;
 
-// Ordered from weakest to strongest. HandEvaluator sorts on this order,
-// so a new combination must be put at the right place in this list.
+// Ordered from weakest to strongest: HandEvaluator uses this order to pick the best match.
 public enum HandType
 {
     HighCard,

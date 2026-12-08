@@ -1,11 +1,10 @@
 using BalatroConsole.Logic.Combinations;
 using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
-namespace BalatroConsole.Logic;
+namespace BalatroConsole.Logic.Scoring;
 
-// Finds which combination the player played. The score itself is worked out by the ScoreCalculator.
-// The combinations are passed in (dependency injection), so this class only knows the
-// IHandCombination interface and not a single concrete combination.
+// Finds the strongest combination in the played cards and has the ScoreCalculator score it.
 public class HandEvaluator
 {
     private readonly List<IHandCombination> _combinations;
@@ -13,8 +12,7 @@ public class HandEvaluator
 
     public HandEvaluator(IEnumerable<IHandCombination> combinations)
     {
-        // Strongest first, decided here by HandType and not by the order the caller used:
-        // three of a kind also contains a pair, so the first match is always the best one.
+        // Strongest first, so the first match is always the best one.
         _combinations = combinations.OrderByDescending(c => c.Type).ToList();
 
         if (_combinations.Count == 0)
@@ -28,7 +26,6 @@ public class HandEvaluator
 
         IHandCombination combination = _combinations.First(c => c.Matches(playedCards));
 
-        // Only the cards in the combination score. The rest of the played cards are ignored.
         IReadOnlyList<ICard> scoringCards = combination.GetScoringCards(playedCards);
         Score score = _calculator.Calculate(combination, scoringCards);
 

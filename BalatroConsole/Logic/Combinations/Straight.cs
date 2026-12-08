@@ -1,10 +1,8 @@
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
 namespace BalatroConsole.Logic.Combinations;
 
-// Five cards with consecutive ranks, e.g. 5 6 7 8 9. The suits do not matter.
-// The ace counts high (10 J Q K A) and low (A 2 3 4 5), but there is no wrap-around (Q K A 2 3).
-// It implements the interface itself: "a run of ranks" does not fit OfAKindCombination.
+// Five ranks in a row, e.g. 5 6 7 8 9. The ace can be high (10 J Q K A) or low (A 2 3 4 5).
 public class Straight : IHandCombination
 {
     private const int RunLength = 5;
@@ -17,12 +15,11 @@ public class Straight : IHandCombination
 
     public bool Matches(IReadOnlyList<ICard> cards) => FindRun(cards).Count == RunLength;
 
-    // The five cards of the run. The other played cards do not score. Empty if there is no straight.
     public IReadOnlyList<ICard> GetScoringCards(IReadOnlyList<ICard> cards) => FindRun(cards);
 
     private static List<ICard> FindRun(IReadOnlyList<ICard> cards)
     {
-        // One card per rank value. An ace is stored twice: as 14 (high) and as 1 (low).
+        // One card per rank; an ace is stored as both 14 and 1.
         Dictionary<int, ICard> cardByValue = new();
         foreach (ICard card in cards)
         {
@@ -31,7 +28,7 @@ public class Straight : IHandCombination
                 cardByValue.TryAdd(LowAceValue, card);
         }
 
-        // Try the highest run first, so with more than 5 cards the best straight is used.
+        // Try the highest run first.
         for (int highest = (int)Rank.Ace; highest >= LowAceValue + RunLength - 1; highest--)
         {
             List<int> wanted = Enumerable.Range(highest - RunLength + 1, RunLength).ToList();

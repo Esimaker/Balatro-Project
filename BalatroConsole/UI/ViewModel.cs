@@ -1,14 +1,11 @@
 using BalatroConsole.Logic;
+using BalatroConsole.Logic.Scoring;
 using BalatroConsole.Models;
 
 namespace BalatroConsole.UI;
 
-// One card as it is shown on screen.
-public record CardItem(string Name, bool IsSelected);
-
-// Sits between the model (the Round) and the console. It keeps a copy of what has to be shown,
-// prints it, reads what the player types and passes the choices on to the Round.
-// The game rules are not here: those stay in the Round and the classes it uses.
+// Sits between the Round (the model) and the console: shows the game and passes the player's choices on.
+// The game rules themselves stay in the model.
 public class ViewModel
 {
     private readonly Round _round;
@@ -24,7 +21,7 @@ public class ViewModel
     public bool IsWon { get; private set; }
     public bool IsGameOver { get; private set; }
 
-    // UI data the model does not need to know about: feedback on the last thing the player did.
+    // Feedback on the last thing the player did. Only the UI needs this.
     public string Message { get; private set; } = "";
 
     public ViewModel(Round round)
@@ -48,10 +45,9 @@ public class ViewModel
         IsGameOver = _hasQuit || _round.IsOver;
     }
 
-    // ----- Actions: one method for everything the player can choose -----
+    // ----- Actions -----
 
-    // Selects the card, or deselects it if it was already selected.
-    // 'number' is the number shown on screen, so it starts at 1. Returns false if nothing changed.
+    // Selects or deselects the card with this on-screen number (starting at 1).
     public bool SelectCard(int number)
     {
         int index = number - 1;
@@ -103,8 +99,7 @@ public class ViewModel
         RetrieveData();
     }
 
-    // The Round throws when it is asked to do something that is not allowed.
-    // Checking here first turns that into a message, so the player can just try again.
+    // Checks first, so the player gets a message instead of the Round throwing an exception.
     private bool CanUseSelection()
     {
         if (_round.IsOver)
@@ -122,9 +117,8 @@ public class ViewModel
         return true;
     }
 
-    // ----- Console: showing the game and reading the keyboard -----
+    // ----- Console -----
 
-    // Repeats until the game is over: show the screen, then handle what the player types.
     public void Run()
     {
         while (!IsGameOver)
@@ -138,7 +132,6 @@ public class ViewModel
 
     public void Render()
     {
-        // Clearing is not possible when the output goes to a file or another program.
         if (!Console.IsOutputRedirected)
             Console.Clear();
 
@@ -176,11 +169,10 @@ public class ViewModel
         ProcessInput(Console.ReadLine());
     }
 
-    // Decides which action belongs to the typed text. Separate from HandleUserInput,
-    // so it can be tested without a keyboard.
+    // Separate from HandleUserInput so it can be tested without a keyboard.
     public void ProcessInput(string? input)
     {
-        // null means there is no more input at all, so stop instead of looping forever.
+        // null means the input has ended, so stop.
         string command = input?.Trim().ToLowerInvariant() ?? "q";
 
         switch (command)
@@ -200,7 +192,7 @@ public class ViewModel
         }
     }
 
-    // Handles a list like "1,3,4". If any part is not a number, nothing is selected.
+    // Handles a list like "1,3,4".
     private void SelectCards(string command)
     {
         List<int> numbers = new();

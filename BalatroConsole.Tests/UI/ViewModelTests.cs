@@ -2,7 +2,7 @@ using BalatroConsole.Logic;
 using BalatroConsole.Models;
 using BalatroConsole.UI;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.UI;
 
 // The ViewModel is tested through its actions: no console and no Run loop needed.
 public class ViewModelTests

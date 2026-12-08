@@ -1,9 +1,8 @@
-using BalatroConsole.Models;
+using BalatroConsole.Models.Cards;
 
 namespace BalatroConsole.Logic.Combinations;
 
-// Two different ranks that each appear at least twice (e.g. K K 3 3).
-// It does not fit OfAKindCombination (that one looks for ONE rank), so it implements the interface itself.
+// Two pairs of different ranks, e.g. K K 3 3.
 public class TwoPair : IHandCombination
 {
     public HandType Type => HandType.TwoPair;
@@ -13,7 +12,6 @@ public class TwoPair : IHandCombination
 
     public bool Matches(IReadOnlyList<ICard> cards) => FindPairs(cards).Count == 2;
 
-    // The cards of both pairs: 4 cards in total. Empty if there are not two pairs.
     public IReadOnlyList<ICard> GetScoringCards(IReadOnlyList<ICard> cards)
     {
         List<List<ICard>> pairs = FindPairs(cards);
@@ -23,8 +21,7 @@ public class TwoPair : IHandCombination
         return pairs.SelectMany(pair => pair).ToList();
     }
 
-    // The two highest-ranking pairs. A pair is exactly 2 cards of a rank, so K K K 4 4 is not
-    // "two pair" (that is a full house) and 6 6 6 6 is not two pair either.
+    // The two highest pairs of exactly 2 cards (K K K 4 4 is a Full House, not Two Pair).
     private static List<List<ICard>> FindPairs(IReadOnlyList<ICard> cards) =>
         cards.GroupBy(card => card.Rank)
              .Where(group => group.Count() == 2)

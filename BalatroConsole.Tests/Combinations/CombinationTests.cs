@@ -1,7 +1,8 @@
 using BalatroConsole.Logic.Combinations;
+using BalatroConsole.Models.Cards;
 using BalatroConsole.Models;
 
-namespace BalatroConsole.Tests;
+namespace BalatroConsole.Tests.Combinations;
 
 // Tests each combination class on its own, without the evaluator.
 public class CombinationTests
@@ -300,6 +301,45 @@ public class CombinationTests
             Assert.True(weakestToStrongest[i].BasePoints > weakestToStrongest[i - 1].BasePoints);
             Assert.True(weakestToStrongest[i].BaseMultiplier >= weakestToStrongest[i - 1].BaseMultiplier);
             Assert.True(weakestToStrongest[i].Type > weakestToStrongest[i - 1].Type);
+        }
+    }
+
+    [Fact]
+    public void HandCombinations_HasEveryHandTypeExactlyOnce()
+    {
+        List<HandType> types = HandCombinations.CreateAll().Select(c => c.Type).ToList();
+
+        Assert.Equal(Enum.GetValues<HandType>().OrderBy(t => t), types.OrderBy(t => t));
+        Assert.Equal(types.Count, types.Distinct().Count());
+    }
+
+    [Fact]
+    public void HandCombinations_HaveReadableUniqueNames_AndPositiveScores()
+    {
+        List<IHandCombination> all = HandCombinations.CreateAll();
+
+        Assert.All(all, c => Assert.False(string.IsNullOrWhiteSpace(c.Name)));
+        Assert.Equal(all.Count, all.Select(c => c.Name).Distinct().Count());
+        Assert.All(all, c => Assert.True(c.BasePoints > 0 && c.BaseMultiplier > 0));
+    }
+
+    [Fact]
+    public void HandCombinations_CreateAll_GivesNewObjectsEachTime()
+    {
+        Assert.NotSame(HandCombinations.CreateAll(), HandCombinations.CreateAll());
+    }
+
+    [Fact]
+    public void HighCard_IsTheFallback_ForEveryNonEmptyHand()
+    {
+        Random random = new(3);
+        for (int i = 0; i < 500; i++)
+        {
+            Deck deck = new(random);
+            deck.Shuffle();
+            List<ICard> played = deck.Draw(random.Next(1, 6));
+
+            Assert.True(new HighCard().Matches(played));
         }
     }
 }
